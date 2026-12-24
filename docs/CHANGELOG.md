@@ -9,7 +9,7 @@ První vydání z jediného veřejného repa. Hra je stejná jako 0.31.0-dev, ni
 - **Poslední APK je vždy na jednom místě:** [PulseLane.apk](https://github.com/Garon92/PulseLane/releases/latest/download/PulseLane.apk). Odtud ji bere i garon.cz.
 - **Noty podle zpěvu** jsou zpátky. V první veřejné verzi 0.31.0 z téhož dne chyběly; kdo si ji stihl nainstalovat, ať písničky přidané v ní smaže a přidá znovu.
 - **Nové ID aplikace** `cz.garon.pulselane`. Vedle starší verze s příponou „-dev“ se proto nainstaluje jako druhá appka. Písničky, noty a rekordy přeneseš takhle: ve staré appce v nastavení „Zálohovat knihovnu“, v nové „Obnovit ze zálohy“ a starou pak odinstaluj. Zálohu umí verze 0.29.0 a novější.
-- **Neověřeno:** nic na skutečném telefonu ani poslechem.
+- **Neověřeno:** nic na skutečném telefonu ani poslechem. Na tichém emulátoru prošel import 15 písniček (mapy z Androidu = z počítače, 60 z 60) a zkoušky knihovny, sdílení a obrazovek (125 ze 131, 2 síťové se přeskakují; zbylé 4 spadly na zadrhnutém zvuku a časování při zátěži počítače 22–47). Sady zvuku a hry na téhle verzi neběžely, počítač byl vytížený. Kód aplikace je ale od 0.31.0-dev stejný až na název balíčku a komentáře a tam z nich prošlo 59 zkoušek ze 61.
 
 ## 0.31.0-dev (kód 47) — vydání L, 22. 12. 2026
 
