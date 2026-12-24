@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "PulseLane"
-include(":app", ":core")
+include(":app", ":core", ":lab")

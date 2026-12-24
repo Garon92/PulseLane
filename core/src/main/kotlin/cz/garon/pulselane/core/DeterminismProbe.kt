@@ -10,7 +10,7 @@ import java.security.MessageDigest
  */
 object DeterminismProbe {
     const val RATE = 11_025
-    const val EXPECTED_FINGERPRINT = "d0fc7367eae0eafed62a15bf9320e7c8e8a49bacd00a18a64cd069840a0e4ecf"
+    const val EXPECTED_FINGERPRINT = "6e5ac184a0e75fd034193b9d4d81fadf4b3d119168f6adb8825f24f8dcb5c0bc"
 
     /**
      * Twenty seconds: a kick every half second (a falling sine), a noise snare on the off-beats, short noise hats
@@ -72,11 +72,10 @@ object DeterminismProbe {
         val clip = clip()
         val analysis = AudioAnalyzer.analyze(clip, RATE)
         val digest = MessageDigest.getInstance("SHA-256")
-        VocalNet.released?.listen(clip, AudioAnalyzer.trackLevel(clip))?.let { curves ->
-            val numbers = ByteBuffer.allocate(4 * (curves.voice.size + curves.start.size))
-            for (value in curves.voice + curves.start) numbers.putInt(value.toRawBits())
-            digest.update(numbers.array())
-        }
+        val curves = VocalNet.released.listen(clip, AudioAnalyzer.trackLevel(clip))
+        val numbers = ByteBuffer.allocate(4 * (curves.voice.size + curves.start.size))
+        for (value in curves.voice + curves.start) numbers.putInt(value.toRawBits())
+        digest.update(numbers.array())
         digest.update(AnalysisJson.write(analysis).toByteArray(Charsets.UTF_8))
         for (difficulty in Difficulty.entries) digest.update(ChartGenerator.generate(analysis, difficulty).toCanonicalJson().toByteArray(Charsets.UTF_8))
         return digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) }

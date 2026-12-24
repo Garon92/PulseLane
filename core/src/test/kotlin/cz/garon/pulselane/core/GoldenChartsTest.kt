@@ -6,7 +6,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /**
- * Tripwire: the charts of fixed synthetic inputs are frozen per generator and analysis
+ * Tripwire (task 1.11): the charts of fixed synthetic inputs are frozen per generator and analysis
  * version. Saved charts, scoring rules and records are keyed by those versions, so whatever changes the written
  * charts, intended or not, has to come with a new ChartGenerator.ALGORITHM_VERSION (or AudioAnalyzer.ANALYSIS_VERSION
  * for analysis changes). The failure message prints the entry to paste after such a deliberate change.

@@ -5,7 +5,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /**
- * Seeded property test: on many random but plausible analyses, the charts the app
+ * Seeded property test (task 1.12): on many random but plausible analyses, the charts the app
  * would save (ChartGenerator.generateAll, as in SongRepository) keep every ChartInvariants rule.
  */
 class GeneratorPropertyTest {

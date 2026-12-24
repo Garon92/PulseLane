@@ -89,7 +89,7 @@ class TouchTargetTest {
     }
 
     @Test fun `the reach is a twentieth of a second`() {
-        // Changing it changes which taps count for every player.
+        // Changing it changes which taps count for every player; docs/PRODUCT.md states the same number.
         assertEquals(.05, TouchTarget.REACH_SECONDS, 0.0)
         assertTrue(TouchTarget.REACH_SECONDS < TapGame.PERFECT_WINDOW_SECONDS)
     }

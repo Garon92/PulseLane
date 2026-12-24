@@ -162,7 +162,7 @@ internal class SungRhythm(analysis: AudioAnalysis) {
         return low
     }
 
-    /** Set on the maps of 15 songs, each heard by a network that had not learned from it. */
+    /** Set on the maps of 15 songs, each heard by a network that had not learned from it (docs/VOCALS.md, 22 Dec 2026). */
     private companion object {
         /** A note belongs to a syllable from this long before its vowel until this long after it. */
         const val EARLY = .09

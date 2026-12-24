@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  --bg: #101418; --panel: #161c22; --text: #e8edf2; --muted: #8a96a3; --line: #2a333c; --beat: #26313b;
+  --env: #4f7cac; --floor: #e76f51; --onsets: #f2c14e; --percussion: #c77dff; --bass: #4cc9f0; --melody: #80ed99;
+  --boundaries: #ff8fab; --stage-0: #19212a; --stage-1: #1f2a35; --outside: rgba(0, 0, 0, .55);
+  --tap: #f1f3f5; --hold: #ffb703; --swipe: #ff6b6b; --moved: #ffd166; --only-a: #ff9f43; --only-b: #48dbfb; --cursor: #ff4d6d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding: 12px 16px 8px; }
+h1 { margin: 0; font-size: 20px; }
+#meta, #levels, #legend, #audio-note { margin: 4px 0 0; color: var(--muted); }
+#levels span { margin-right: 14px; white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 8px; }
+audio { height: 36px; max-width: 100%; }
+#clock { font-variant-numeric: tabular-nums; min-width: 9ch; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; vertical-align: -1px; }
+#scroll { overflow-x: auto; overflow-y: hidden; border-top: 1px solid var(--line); }
+#canvas { position: sticky; left: 0; display: block; cursor: crosshair; }
+#spacer { height: 1px; }
+a { color: #8ecae6; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="meta"></p>
+  <p id="levels"></p>
+  <div class="controls">
+    <audio id="audio" controls preload="metadata"></audio>
+    <span id="clock">0:00.0</span>
+    <label>Přiblížení <input id="zoom" type="range" min="10" max="400" step="5" value="80"></label>
+    <label><input id="follow" type="checkbox" checked> Sledovat ukazatel</label>
+    <a href="index.html">Všechny písničky</a>
+  </div>
+  <p id="audio-note"></p>
+  <p id="legend"></p>
+</header>
+<div id="scroll"><canvas id="canvas"></canvas><div id="spacer"></div></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("data").textContent);
+const LEVELS = ["easy", "normal", "hard", "extreme"];
+const NAMES = { easy: "Easy", normal: "Normal", hard: "Hard", extreme: "Extreme" };
+const LAYERS = [["onsets", "Nástupy"], ["percussion", "Perkuse"], ["bass", "Basa"], ["melody", "Melodie"], ["boundaries", "Hranice"]];
+const LABEL_W = 112, GAP = 4, LANE_H = 15, STAGE_H = 12;
+const css = getComputedStyle(document.documentElement);
+const color = name => css.getPropertyValue("--" + name).trim();
+const audio = document.getElementById("audio");
+const scroll = document.getElementById("scroll");
+const canvas = document.getElementById("canvas");
+const spacer = document.getElementById("spacer");
+const zoom = document.getElementById("zoom");
+const follow = document.getElementById("follow");
+const clock = document.getElementById("clock");
+const ctx = canvas.getContext("2d");
+const compared = data.compareRun !== null;
+let pps = Number(zoom.value);
+let pending = false;
+
+function fmt(t) {
+  const m = Math.floor(t / 60), s = t - m * 60;
+  return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1);
+}
+
+/** First index whose time (item[0]) is at least t. */
+function lower(list, t) {
+  let lo = 0, hi = list.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (list[mid][0] < t) lo = mid + 1; else hi = mid; }
+  return lo;
+}
+
+/** Czech count words: 1 nota, 2–4 noty, 0 and 5+ not. */
+function plural(n, one, few, many) {
+  return n + " " + (n === 1 ? one : n >= 2 && n <= 4 ? few : many);
+}
+
+function longest(notes) {
+  let most = 0;
+  for (const n of notes) if (n[2] !== null) most = Math.max(most, n[2] - n[0]);
+  return most;
+}
+
+function header() {
+  const levelsA = LEVELS.map(level => data.levels[level].a);
+  document.getElementById("title").textContent = data.title;
+  const tempo = data.tempo ? Math.round(data.tempo.bpm) + " BPM (jistota " + data.tempo.confidence.toFixed(2).replace(".", ",") +
+    (data.tempo.ambiguous ? ", možná poloviční nebo dvojnásobné" : "") + ")" : "tempo neurčené";
+  document.getElementById("meta").textContent = "Běh " + data.run + (compared ? " (A) proti " + data.compareRun + " (B)" : "") +
+    " · mapper " + data.algorithm + " · analýza " + data.analysis + " · " + tempo + " · délka " + fmt(data.duration);
+  const parts = LEVELS.map((level, i) => {
+    const a = levelsA[i], b = data.levels[level].b;
+    const count = chart => plural(chart.notes.length, "nota", "noty", "not") + ", " +
+      plural(chart.notes.filter(n => n[2] !== null).length, "držení", "držení", "držení") + ", " +
+      plural(chart.notes.filter(n => n[3] !== null).length, "šipka", "šipky", "šipek");
+    if (!b) return "<span><b>" + NAMES[level] + "</b> " + count(a) + "</span>";
+    const tally = (chart, s) => chart.notes.filter(n => n[4] === s).length;
+    return "<span><b>" + NAMES[level] + "</b> A " + a.notes.length + " / B " + b.notes.length + ": " + tally(a, 0) + " stejně, " +
+      tally(a, 1) + " jinde v dráze, " + tally(a, 2) + " jen A, " + tally(b, 2) + " jen B</span>";
+  });
+  document.getElementById("levels").innerHTML = parts.join("");
+  const swatch = (name, text) => "<span class=\"swatch\" style=\"background:" + color(name) + "\"></span>" + text;
+  document.getElementById("legend").innerHTML = (compared
+    ? [swatch("tap", "stejně"), swatch("moved", "stejný čas, jiná dráha"), swatch("only-a", "jen v A"), swatch("only-b", "jen v B")]
+    : [swatch("tap", "klepnutí"), swatch("hold", "držení"), swatch("swipe", "šipka")])
+    .concat(LAYERS.map(([key, text]) => swatch(key, text.toLowerCase())), [swatch("cursor", "ukazatel")]).join("");
+  const note = document.getElementById("audio-note");
+  if (data.audio) {
+    audio.src = data.audio;
+    note.textContent = "Zvuk: " + data.audioFile + " (místní soubor). Klepnutím do časové osy se zvuk přesune na to místo.";
+  } else {
+    audio.style.display = "none";
+    note.textContent = "Zvuk k téhle písničce nebyl nalezen; časová osa funguje i bez něj.";
+  }
+}
+
+const rows = [];
+function addRow(name, height, draw) { rows.push({ name, height, draw }); }
+
+function buildRows() {
+  addRow("Čas", 20, drawRuler);
+  addRow("Hlasitost", 56, drawEnergy);
+  for (const [key, name] of LAYERS) addRow(name, key === "boundaries" ? 16 : 22, (y, h, t0, t1, x) => drawEvents(data.layers[key], color(key), y, h, t0, t1, x));
+  if (data.tempo) addRow("Doby", 12, drawBeats);
+  for (const level of LEVELS) {
+    const entry = data.levels[level];
+    for (const [side, chart] of [["A", entry.a], ["B", entry.b]]) {
+      if (!chart) continue;
+      chart.longest = longest(chart.notes);
+      const name = NAMES[level] + (compared ? " " + side : "");
+      addRow(name, STAGE_H + 3 * LANE_H, (y, h, t0, t1, x) => drawChart(chart, side, y, t0, t1, x));
+    }
+  }
+}
+
+function drawRuler(y, h, t0, t1, x) {
+  const steps = [0.1, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 60, 120];
+  const step = steps.find(s => s * pps >= 64) || 120;
+  ctx.fillStyle = color("muted"); ctx.strokeStyle = color("line"); ctx.font = "11px system-ui, sans-serif";
+  for (let t = Math.floor(t0 / step) * step; t <= t1; t += step) {
+    const px = Math.round(x(t)) + .5;
+    ctx.beginPath(); ctx.moveTo(px, y + h - 6); ctx.lineTo(px, y + h); ctx.stroke();
+    ctx.fillText(step < 1 ? fmt(t) : fmt(t).replace(/\.0$/, ""), px + 3, y + 12);
+  }
+}
+
+function drawEnergy(y, h, t0, t1, x) {
+  const bins = data.energyDb, step = data.energyStep, low = -60;
+  const level = db => y + h - Math.max(0, Math.min(1, (db - low) / -low)) * (h - 2);
+  const first = Math.max(0, Math.floor(t0 / step) - 1), last = Math.min(bins.length - 1, Math.ceil(t1 / step) + 1);
+  ctx.fillStyle = color("env");
+  ctx.beginPath(); ctx.moveTo(x(first * step), y + h);
+  for (let i = first; i <= last; i++) ctx.lineTo(x(i * step), level(bins[i]));
+  ctx.lineTo(x(last * step), y + h); ctx.closePath(); ctx.fill();
+  if (data.floorDb !== null) {
+    ctx.strokeStyle = color("floor"); ctx.setLineDash([4, 4]);
+    const fy = Math.round(level(data.floorDb)) + .5;
+    ctx.beginPath(); ctx.moveTo(LABEL_W, fy); ctx.lineTo(canvas.clientWidth, fy); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+
+function drawEvents(list, fill, y, h, t0, t1, x) {
+  let strongest = 0;
+  for (const e of list) strongest = Math.max(strongest, e[1]);
+  ctx.fillStyle = fill;
+  for (let i = lower(list, t0); i < list.length && list[i][0] <= t1; i++) {
+    const size = strongest > 0 ? Math.max(.2, list[i][1] / strongest) : 1;
+    const bar = Math.max(2, (h - 4) * size);
+    ctx.fillRect(Math.round(x(list[i][0])) - 1, y + h - 2 - bar, 2, bar);
+  }
+}
+
+function beatTimes(t0, t1) {
+  // Tracked beats when the analysis has them (task 4.6), else the constant grid of the tempo.
+  if (data.beats && data.beats.length) {
+    const times = [];
+    if (data.beats.length > 1 && (data.beats[data.beats.length - 1][0] - data.beats[0][0]) / (data.beats.length - 1) * pps < 4) return times;
+    for (let i = lower(data.beats, t0); i < data.beats.length && data.beats[i][0] <= t1; i++) times.push(data.beats[i][0]);
+    return times;
+  }
+  const period = 60 / data.tempo.bpm, times = [];
+  if (period * pps < 4) return times;
+  for (let k = Math.ceil((t0 - data.tempo.phase) / period); ; k++) {
+    const t = data.tempo.phase + k * period;
+    if (t > t1) break;
+    if (t >= 0) times.push(t);
+  }
+  return times;
+}
+
+function drawBeats(y, h, t0, t1, x) {
+  ctx.fillStyle = color("muted");
+  for (const t of beatTimes(t0, t1)) ctx.fillRect(Math.round(x(t)), y + 2, 1, h - 4);
+}
+
+function noteColor(note, side, base) {
+  if (!compared) return color(base);
+  if (note[4] === 0) return color(base);
+  if (note[4] === 1) return color("moved");
+  return color(side === "A" ? "only-a" : "only-b");
+}
+
+function drawChart(chart, side, y, t0, t1, x) {
+  const lanesTop = y + STAGE_H, width = canvas.clientWidth;
+  chart.stages.forEach(([start, end], i) => {
+    if (end < t0 || start > t1) return;
+    ctx.fillStyle = color("stage-" + (i % 2));
+    ctx.fillRect(x(start), y, x(end) - x(start), STAGE_H + 3 * LANE_H);
+    ctx.fillStyle = color("muted"); ctx.font = "10px system-ui, sans-serif";
+    ctx.fillText("Fáze " + (i + 1), Math.max(x(start), LABEL_W) + 3, y + 10);
+  });
+  ctx.strokeStyle = color("line");
+  for (let lane = 1; lane < 3; lane++) {
+    const ly = Math.round(lanesTop + lane * LANE_H) + .5;
+    ctx.beginPath(); ctx.moveTo(LABEL_W, ly); ctx.lineTo(width, ly); ctx.stroke();
+  }
+  const notes = chart.notes;
+  for (let i = lower(notes, t0 - chart.longest - .05); i < notes.length && notes[i][0] <= t1 + .05; i++) {
+    const [t, lane, end, swipe] = notes[i];
+    const cx = x(t), cy = lanesTop + lane * LANE_H + LANE_H / 2;
+    if (end !== null) {
+      ctx.fillStyle = noteColor(notes[i], side, "hold");
+      ctx.globalAlpha = .55; ctx.fillRect(cx, cy - 3, Math.max(2, x(end) - cx), 6); ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+    } else if (swipe !== null) {
+      ctx.fillStyle = noteColor(notes[i], side, "swipe");
+      const d = { L: [-1, 0], R: [1, 0], U: [0, -1], D: [0, 1] }[swipe], s = 5.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + d[0] * s, cy + d[1] * s);
+      ctx.lineTo(cx - d[0] * s - d[1] * s, cy - d[1] * s + d[0] * s);
+      ctx.lineTo(cx - d[0] * s + d[1] * s, cy - d[1] * s - d[0] * s);
+      ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = noteColor(notes[i], side, "tap");
+      ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  if (chart.window) {
+    ctx.fillStyle = color("outside");
+    const [start, end] = chart.window;
+    if (start > t0) ctx.fillRect(LABEL_W, y, x(start) - LABEL_W, STAGE_H + 3 * LANE_H);
+    if (end < t1) ctx.fillRect(x(end), y, width - x(end), STAGE_H + 3 * LANE_H);
+  }
+}
+
+function totalHeight() { return rows.reduce((sum, row) => sum + row.height + GAP, GAP); }
+
+function draw() {
+  pending = false;
+  const dpr = window.devicePixelRatio || 1, width = canvas.clientWidth, height = canvas.clientHeight;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = color("bg"); ctx.fillRect(0, 0, width, height);
+  const t0 = scroll.scrollLeft / pps, t1 = t0 + (width - LABEL_W) / pps;
+  const x = t => LABEL_W + (t - t0) * pps;
+  if (data.tempo) {
+    ctx.fillStyle = color("beat");
+    for (const t of beatTimes(t0, t1)) ctx.fillRect(Math.round(x(t)), 0, 1, height);
+  }
+  let y = GAP;
+  for (const row of rows) {
+    ctx.save(); ctx.beginPath(); ctx.rect(LABEL_W, y, width - LABEL_W, row.height); ctx.clip();
+    row.draw(y, row.height, t0, t1, x);
+    ctx.restore();
+    ctx.fillStyle = color("panel"); ctx.fillRect(0, y, LABEL_W - 6, row.height);
+    ctx.fillStyle = color("text"); ctx.font = "12px system-ui, sans-serif";
+    ctx.fillText(row.name, 8, y + Math.min(row.height - 4, 14));
+    y += row.height + GAP;
+  }
+  const now = audio.currentTime || 0;
+  if (now >= t0 && now <= t1) {
+    ctx.fillStyle = color("cursor");
+    ctx.fillRect(Math.round(x(now)) - 1, 0, 2, height);
+  }
+  clock.textContent = fmt(now) + " / " + fmt(data.duration);
+}
+
+function requestDraw() { if (!pending) { pending = true; requestAnimationFrame(draw); } }
+
+function resize() {
+  const dpr = window.devicePixelRatio || 1, width = scroll.clientWidth, height = totalHeight();
+  canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+  canvas.style.width = width + "px"; canvas.style.height = height + "px";
+  spacer.style.width = Math.ceil(LABEL_W + data.duration * pps + 40) + "px";
+  requestDraw();
+}
+
+function followCursor() {
+  if (!follow.checked) return;
+  const visible = (canvas.clientWidth - LABEL_W) / pps, t0 = scroll.scrollLeft / pps, now = audio.currentTime;
+  if (now < t0 || now > t0 + visible * .85) scroll.scrollLeft = Math.max(0, (now - visible * .15) * pps);
+}
+
+function tick() {
+  if (audio.paused) return;
+  followCursor(); draw();
+  requestAnimationFrame(tick);
+}
+
+header();
+buildRows();
+resize();
+window.addEventListener("resize", resize);
+scroll.addEventListener("scroll", requestDraw);
+zoom.addEventListener("input", () => {
+  const anchor = audio.paused ? scroll.scrollLeft / pps : audio.currentTime;
+  const offset = audio.paused ? 0 : (audio.currentTime - scroll.scrollLeft / pps) * pps;
+  pps = Number(zoom.value);
+  resize();
+  scroll.scrollLeft = Math.max(0, anchor * pps - offset);
+});
+canvas.addEventListener("click", event => {
+  const px = event.clientX - canvas.getBoundingClientRect().left;
+  if (px < LABEL_W || !data.audio) return;
+  audio.currentTime = Math.max(0, Math.min(data.duration, scroll.scrollLeft / pps + (px - LABEL_W) / pps));
+  requestDraw();
+});
+audio.addEventListener("play", () => requestAnimationFrame(tick));
+audio.addEventListener("seeked", requestDraw);
+audio.addEventListener("timeupdate", () => { if (audio.paused) requestDraw(); });
+</script>
+</body>
+</html>

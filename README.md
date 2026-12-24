@@ -2,7 +2,7 @@
 
 Rytmická hra pro Android na tvoje vlastní písničky. Telefon si skladbu poslechne a sám z ní složí noty pro tři dráhy ve čtyřech obtížnostech.
 
-**[⬇ Stáhnout PulseLane.apk](https://github.com/Garon92/PulseLane-app/releases/latest/download/PulseLane.apk)** · zdarma · 64bitový telefon s Androidem 10 a novějším
+**[⬇ Stáhnout PulseLane.apk](https://github.com/Garon92/PulseLane/releases/latest/download/PulseLane.apk)** · zdarma · 64bitový telefon s Androidem 10 a novějším
 
 <img src="obrazky/knihovna.jpg" width="250" alt="Knihovna s vybranou písničkou a čtyřmi obtížnostmi"> <img src="obrazky/hra.jpg" width="250" alt="Hra: noty přijíždějí po třech drahách k bílé čáře">
 
@@ -16,7 +16,7 @@ Rytmická hra pro Android na tvoje vlastní písničky. Telefon si skladbu posle
 
 - **Soukromí:** žádný účet, reklamy ani měření. Písničky, noty a rekordy zůstávají v telefonu. K internetu appka sáhne, jen když přidáváš skladbu z odkazu.
 - **Autorská práva:** z odkazu přidávej jen hudbu, kterou smíš stahovat.
-- **Stav:** vývoj pokračuje. Zatím je vyzkoušená hlavně v emulátoru, na různých telefonech se může chovat jinak.
+- **Stav:** vývoj pokračuje. Nová vydání se zkouší hlavně v emulátoru, na různých telefonech se může chovat jinak.
 - **Záloha:** v nastavení jde celá knihovna uložit do jednoho souboru a na jiném telefonu obnovit.
 
 ## Sestavení
@@ -29,8 +29,10 @@ JDK 21 a Android SDK 36:
 
 - `core`: rozbor zvuku a skládání not, čistý Kotlin s testy
 - `app`: samotná appka
+- `lab`: měření not na počítači
+- `scripts`: tichý emulátor, kontroly a vydání
 
-Poznámky v kódu typu „Task 8.10“ odkazují na interní úkoly, které tu nejsou.
+Víc je v [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), změny v [docs/CHANGELOG.md](docs/CHANGELOG.md). Zkušební písničky v repu nejsou, v dokumentech jsou místo názvů písmena [A] až [O].
 
 ## Licence
 

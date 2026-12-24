@@ -6,7 +6,7 @@ import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
 /**
- * The analysis saved next to a song: gzip-compressed [AnalysisJson], so a generator-only
+ * The analysis saved next to a song (task 2.1): gzip-compressed [AnalysisJson], so a generator-only
  * change can regenerate charts in milliseconds without decoding the audio again. A stored analysis is reused only
  * when it decodes completely, belongs to the same canonical PCM and has the current analysis version.
  */

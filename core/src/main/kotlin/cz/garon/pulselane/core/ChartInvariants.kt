@@ -4,7 +4,7 @@ import java.util.Locale
 import kotlin.math.abs
 
 /**
- * The one implementation of the rules a chart must satisfy. It replaces the copies
+ * The one implementation of the rules a chart must satisfy (task 1.12). It replaces the copies
  * that used to live in HoldGame.validateChart, scripts/LocalCorpusCheck.java, scripts/audit-thumb-flow.py, the
  * instrumented corpus test and test oracles.
  *

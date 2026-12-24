@@ -1,0 +1,30 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- A real external caller: separate test APK UID, process and document tasks.
+             This Activity does not exist in any shipped PulseLane APK. -->
+        <activity
+            android:name="cz.garon.pulselane.ShareTaskSenderActivity"
+            android:exported="true"
+            android:process=":share_sender"
+            android:taskAffinity="cz.garon.pulselane.test.share.sender"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <activity
+            android:name="cz.garon.pulselane.GrantShareSenderActivity"
+            android:exported="true"
+            android:process=":grant_sender"
+            android:taskAffinity="cz.garon.pulselane.test.grant.sender"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <provider
+            android:name="cz.garon.pulselane.GrantAudioFixtureProvider"
+            android:authorities="cz.garon.pulselane.test.grantaudio"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- Test APK only: serves generated audio, never target-app files. Exported so the
+             separate target UID can exercise a real external content:// stream. -->
+        <provider
+            android:name="cz.garon.pulselane.SharedAudioFixtureProvider"
+            android:authorities="cz.garon.pulselane.test.sharedaudio"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

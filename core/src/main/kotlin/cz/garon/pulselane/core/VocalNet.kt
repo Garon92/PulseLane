@@ -10,7 +10,7 @@ import kotlin.math.sqrt
 /**
  * Mapper v27: a small network that hears singing in the canonical PCM, frame by frame of the analyzer's hop: how sure it is
  * that a voice sounds, and that a syllable starts. It learned on the Mac from songs whose vocals a large separation model
- * had taken apart; only its weights (about 260 thousand numbers) are in the app.
+ * had taken apart (docs/VOCALS.md); only its weights (about 260 thousand numbers) are in the app.
  *
  * Two log spectra per frame (a long window hears the pitch, a short one the moment) go through three convolutions over
  * bands and time, one that squeezes the bands, and a stack of dilated convolutions over time that sees about 1.5 s to
@@ -273,9 +273,9 @@ internal class VocalNet private constructor(
         private const val RESOURCE = "/cz/garon/pulselane/core/vocal-net.bin"
         private const val MAGIC = 0x504C564E // "PLVN"
 
-        /** The network in the app; its weights are read once. This copy ships without them, so nothing counts as sung. */
-        val released: VocalNet? by lazy {
-            VocalNet::class.java.getResourceAsStream(RESOURCE)?.use { read(DataInputStream(it.buffered())) }
+        /** The network in the app; its weights are read once. */
+        val released: VocalNet by lazy {
+            requireNotNull(VocalNet::class.java.getResourceAsStream(RESOURCE)) { "The vocal network is missing" }.use { read(DataInputStream(it.buffered())) }
         }
 
         /** Big-endian: magic, the three channel counts, the width, the dilations with their count, then every layer's weights and biases. */

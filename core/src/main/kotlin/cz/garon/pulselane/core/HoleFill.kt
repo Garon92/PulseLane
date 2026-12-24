@@ -20,7 +20,7 @@ internal object HoleFill {
     const val TOGETHER = .050
     /**
      * The song's last seconds (at most a quarter of its play window) stay as the generator left them: a calm ending stays
-     * calm (0.17).
+     * calm (owner, 0.17).
      */
     const val ENDING = 20.0
 

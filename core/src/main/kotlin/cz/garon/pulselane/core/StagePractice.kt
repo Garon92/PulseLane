@@ -4,7 +4,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * Practice of one stage: the stage's notes after a short run-up of the
+ * Practice of one stage ("trénink jedné fáze"): the stage's notes after a short run-up of the
  * music before it, and nothing after it. The game plays [Practice.window] of the recording and judges [Practice.chart];
  * a practice run saves no record.
  */

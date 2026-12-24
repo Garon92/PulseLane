@@ -277,8 +277,7 @@ object AudioAnalyzer {
         val parted = barred.copy(parts = SongStructure.split(pcm, rate, barred))
         // Mapper v27: the network knows audio at the canonical rate only; a file sampled lower has no singing layer.
         if (rate != TARGET_SAMPLE_RATE) return parted
-        val net = VocalNet.released ?: return parted
-        val sung = Singing.of(net.listen(pcm, trackLevel(pcm), ::check), frameSeconds, duration)
+        val sung = Singing.of(VocalNet.released.listen(pcm, trackLevel(pcm), ::check), frameSeconds, duration)
         return parted.copy(singing = sung.stretches, syllables = sung.syllables)
     }
 
@@ -292,6 +291,10 @@ object AudioAnalyzer {
             HOP_SIZE.toDouble() / TARGET_SAMPLE_RATE, analysis.durationSeconds)
         return analysis.copy(singing = sung.stretches, syllables = sung.syllables)
     }
+
+    /** For the lab only: the released network's curves of a song, the voice of every frame, then its syllable starts. */
+    fun curvesForLab(pcm: FloatArray): FloatArray =
+        VocalNet.released.listen(pcm, trackLevel(pcm)).let { it.voice + it.start }
 
     /**
      * Task 4.5: a weak onset (below [LEVEL_ONLY_STRENGTH], not a recurring strike) that rises little above what

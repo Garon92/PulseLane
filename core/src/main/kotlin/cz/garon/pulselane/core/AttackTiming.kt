@@ -160,7 +160,7 @@ internal class AttackTiming(
      * two frames before to the loudest up to one and a half frames after), [riseShare] of the rise's length. A sudden
      * attack crosses a quarter of the rise a quarter window early (about 3 ms); since analysis v29 a longer rise is dated
      * at a smaller share, because a bowed or blown attack reached a quarter of its power about 10 ms after its annotated
-     * onset; null without a clear rise.
+     * onset (docs/DECISIONS.md); null without a clear rise.
      */
     private fun quarterRise(signal: DoubleArray, time: Double): Double? {
         val fine = fine ?: return null

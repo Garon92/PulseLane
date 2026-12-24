@@ -1,0 +1,21 @@
+# Vestavěný import — připnutý runtime
+
+Zdrojový stav 20. 11. 2026, stahovač vyměněný 21. 12. 2026 (`scripts/check-youtube.sh`). Implementace stahuje pouze jednotlivé veřejně dostupné video YouTube bez účtu, cookies, playlistu a automatického načítání dalšího kódu. Zvukový stream `bestaudio[ext=m4a]/bestaudio` zůstává ve zdrojovém kontejneru. FFmpeg, aria2 a překódování nejsou součástí této cesty. Stažení není úspěšný import: soubor musí následně projít skutečným Android dekodérem a vytvořením map.
+
+| Součást | Připnutá verze / zdroj | SHA-256 |
+| --- | --- | --- |
+| Android Python + QuickJS | `io.github.junkfood02.youtubedl-android:library:0.18.1`, [Maven Central](https://repo.maven.apache.org/maven2/io/github/junkfood02/youtubedl-android/library/0.18.1/library-0.18.1.aar) | `579b5fb480892b1abc2b218c2089699d52759cc8d7ba256bf876453f0365faef` |
+| yt-dlp, oficiální zipimport | [2026.12.12](https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12) | `64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf` |
+| EJS | `0.9.0`, přibalený do výše uvedeného oficiálního yt-dlp | pokryt hashem celého zipimportu |
+
+Obsah AAR byl přímo zkontrolován: Python má adresář `python3.12` (starý údaj 3.8 v upstream README není aktuální), všechny čtyři ABI mají `libqjs.so`. [Release 0.18.1](https://github.com/yausername/youtubedl-android/releases/tag/0.18.1) přidává QuickJS a je upstreamem označený jako prerelease. Pin nezaručuje budoucí kompatibilitu s YouTube; změna serveru bude vyžadovat nové ověřené vydání aplikace.
+
+`app/src/main/assets/runtime/provenance.json` obsahuje jednotlivé nativní SHA-256 pro arm64-v8a, armeabi-v7a, x86 a x86_64. Inicializace kontroluje nativní soubory před rozbalením Pythonu a připnutý yt-dlp při instalaci. Gradle zachovává jejich obsah pomocí `keepDebugSymbols` a `useLegacyPackaging`; manifest vyžaduje `extractNativeLibs=true`. Vydávaná APK obsahuje pouze arm64-v8a pro S23 Ultra a současné 64bitové ARM telefony; ostatní ABI nejsou součástí této sestavy. Přibalený runtime přesto zvětšuje APK. Dostupnost a úspěšné Android spuštění musí potvrdit samostatné testy; samotné ověření archivu je nedokazuje.
+
+Android wrapper slouží pouze k rozbalení jeho balíku Pythonu. PulseLane nepoužívá jeho updater, neomezené zachytávání výstupu ani shellový `destroyProcessById`. Vlastní pevný `launcher.py` založí novou POSIX procesovou skupinu. `ProcessBuilder` dostává seznam argumentů, nikoli shellový řetězec. Rušení a timeout ukončují skupinu včetně JavaScript potomků. Metadata mají limit 90 s, celé stažení 8 minut, síťový socket 15 s a dva opakované pokusy. Konečná známá délka musí být do 600 s a soubor do 100 MiB; běžící watchdog kontroluje také dočasné soubory. Hraniční přenos může mezi kontrolami krátce přesáhnout limit, ale nadlimitní soubor není přijat ani importován. Stdout procesu je omezený na 8 MiB a oddělený stderr na 512 KiB; JSON metadata čte pouze stdout, protože yt-dlp může vydat varování i při --no-warnings. Surové diagnostiky ani tokenizované stream URL se uživateli neposílají a neukládají.
+
+`DownloadedAudio` je `Closeable`. Volající používá `download(...).use { repository.importFile(it.file, it.title, ...) }`; tím po importu i chybě odstraní celou jedinečnou dočasnou složku. Samotný downloader uklidí své neúspěšné úlohy. Zrušení je `CancellationException`, ostatní síťové chyby používají české obecné zprávy bez surového stderr.
+
+Licence: Android wrapper je GPL-3.0; Python a QuickJS mají vlastní licence. yt-dlp je Unlicense a jeho zipimport obsahuje také ISC/MIT komponenty včetně EJS. Původní licenční texty a úplný upstream seznam třetích stran jsou přibalené v `assets/runtime/licenses`; upstream seznam obsahuje i komponenty jiných distribučních variant. Soukromé lokální použití a distribuce aplikace dalším osobám jsou odlišné situace. Při případné distribuci je nutné zachovat příslušné licence a splnit povinnosti ke zdrojovému kódu; současný runtime není automaticky svolením ke stahování libovolného chráněného obsahu.
+
+Lokální důkazy stahování balíků a launcher smoke test jsou v ignorované `.local/logs/180-runtime/`. Stažené YouTube audio není součástí repozitáře. Malé původní syntetické codec fixtures jsou samostatné testovací vstupy.

@@ -3,7 +3,7 @@ package cz.garon.pulselane.core
 import java.util.Locale
 
 /**
- * The best result on a chart that a mapper update retired. Records belong to exact chart
+ * The best result on a chart that a mapper update retired (task 2.3). Records belong to exact chart
  * bytes, so new charts start without records; one row per song and level is kept from the retired charts and shown
  * as "record on the previous map" until the player beats it on the new map. Old charts are still deleted.
  */
