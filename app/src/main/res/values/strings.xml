@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Task 8.12: the texts the player sees, screen by screen. Joins of shown values (" · ", ". ") stay in the code. -->
+<resources>
+    <!-- Buttons several panels share -->
+    <string name="action_close">Zavřít</string>
+    <string name="action_back">Zpět</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_done">Hotovo</string>
+    <string name="action_understood">Rozumím</string>
+    <string name="action_library">Knihovna</string>
+
+    <!-- Library -->
+    <string name="library_title">PulseLane</string>
+    <string name="library_more">Další skladby (%1$d z %2$d)</string>
+    <string name="library_plus">＋</string>
+    <string name="library_mute">Ztišit hudbu v knihovně</string>
+    <string name="library_unmute">Zapnout hudbu v knihovně</string>
+    <string name="library_add">＋ Hudba</string>
+    <string name="library_add_music">Přidat hudbu</string>
+    <string name="library_previous">Předchozí skladba</string>
+    <string name="library_next">Další skladba</string>
+    <string name="library_play">"▶   Hrát"</string>
+    <string name="library_watch">Sledovat mapu: hra ji zahraje sama</string>
+    <string name="library_search">Najít skladbu</string>
+    <string name="backup_not_ours">Tohle není záloha knihovny PulseLane.</string>
+    <string name="backup_unreadable">Zálohu se nepodařilo zapsat do knihovny.</string>
+    <string name="backup_unwritable">Do vybraného souboru nejde zapisovat.</string>
+    <string name="backup_failed">Zálohu se nepodařilo uložit.</string>
+    <string name="backup_removed">Nedokončený soubor jsem smazal.</string>
+    <string name="backup_left">Nedokončený soubor smaž, obnovit z něj nepůjde.</string>
+    <string name="backup_damaged">Zálohu se nepodařilo přečíst: soubor je poškozený nebo neúplný.</string>
+    <string name="failure_no_space">V telefonu došlo místo. Uvolni ho a zkus to znovu.</string>
+    <string name="failure_codec">Tenhle zvuk se v telefonu nepodařilo dekódovat.</string>
+    <string name="settings_backup_title">Záloha knihovny</string>
+    <string name="settings_backup_note">Uloží písničky, mapy a rekordy do jednoho souboru, třeba do Stažených nebo na Disk. Obnova jen doplní, co v knihovně chybí, a nic nepřepíše.</string>
+    <string name="settings_backup">Zálohovat knihovnu</string>
+    <string name="settings_restore">Obnovit ze zálohy</string>
+    <string name="backup_running">Zálohuji knihovnu…</string>
+    <string name="backup_done">Záloha uložena: skladby %1$s, rekordy %2$s.</string>
+    <string name="restore_running">Obnovuji ze zálohy…</string>
+    <string name="restore_done">Obnoveno: skladby %1$s, rekordy %2$s; skladeb, které už v knihovně byly: %3$s.</string>
+    <string name="search_kicker">KNIHOVNA</string>
+    <string name="search_title">Najít skladbu</string>
+    <string name="search_description">Hledej podle názvu nebo interpreta i bez diakritiky.</string>
+    <string name="search_hint">Název nebo interpret</string>
+    <string name="search_none">Žádná skladba neodpovídá.</string>
+    <string name="library_play_description">Hrát</string>
+    <string name="library_play_add">"＋   Přidat hudbu"</string>
+    <string name="library_demo">Vyzkoušet demo</string>
+    <string name="library_first_song">Hraj do rytmu</string>
+    <string name="library_first_song_hint">Vyber skladbu z telefonu nebo vlož odkaz.\nMapu si pak zahraješ i offline.</string>
+    <string name="library_loading">Načítání…</string>
+    <string name="library_sleeve">Obal %1$s.</string>
+    <string name="library_sleeve_swipe">Obal %1$s. Přejetím změníš skladbu, klepnutím otevřeš seznam.</string>
+    <!-- One, two to four, and other counts, chosen in the code: Android's plurals would follow the system language. -->
+    <string name="library_notes_one">%1$s nota</string>
+    <string name="library_notes_few">%1$s noty</string>
+    <string name="library_notes_many">%1$s not</string>
+    <string name="library_duration_description">Délka %1$s, %2$s</string>
+    <string name="library_maps_repairing">Uložené mapy byly poškozené, vyrábím nové ze zvuku…</string>
+    <string name="library_song_preparing">Připravuji skladbu ke hraní…</string>
+    <string name="library_maps_broken">Uložené mapy jsou poškozené. Vyrobí se znovu ze zvuku.</string>
+    <string name="library_no_onsets">V této skladbě nebyly nalezeny rytmické nástupy.</string>
+    <string name="library_record">"Rekord  %1$s  /  %2$s"</string>
+    <string name="library_record_and_previous">"Rekord  %1$s   ·   předchozí mapa  %2$s"</string>
+    <string name="library_record_previous">"Rekord na předchozí mapě  %1$s  /  %2$s"</string>
+    <string name="library_unplayed">Zatím nehráno</string>
+    <string name="library_preparing">Připravuji knihovnu…</string>
+    <string name="library_cancelled">Zrušeno</string>
+    <string name="library_failed">Akce se nezdařila.</string>
+    <string name="library_map_failed">Mapu nelze připravit.</string>
+    <string name="library_maps_updating">"Aktualizuji mapy   ·   %1$s / %2$s"</string>
+    <string name="library_import_starting">Připravuji import…</string>
+    <string name="library_import_unreadable">Odkaz nebo soubor nelze načíst.</string>
+    <string name="library_import_failed">Import nelze zahájit. Zkus to znovu z knihovny.</string>
+    <string name="library_import_step">Import, krok %1$s ze %2$s: %3$s</string>
+
+    <!-- Difficulties -->
+    <string name="level_easy">Easy</string>
+    <string name="level_normal">Normal</string>
+    <string name="level_hard">Hard</string>
+    <string name="level_extreme">Extreme</string>
+    <string name="level_unplayed">%1$s, zatím nehráno</string>
+    <string name="level_previous_map">na předchozí mapě</string>
+    <string name="level_stars">%1$s z %2$s hvězd</string>
+
+    <!-- The map preview under the library -->
+    <string name="preview_description">Náhled tří drah, %1$s not v celé skladbě, obtížnost %2$s</string>
+    <string name="preview_empty_description">Prázdný náhled tří drah</string>
+    <string name="preview_empty">Tady se objeví tvůj rytmus</string>
+    <string name="preview_no_notes">V této části nejsou noty</string>
+
+    <!-- Settings -->
+    <string name="settings_kicker">PULSELANE</string>
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_description">Platí pro všechny skladby a uloží se hned.</string>
+    <string name="settings_strict">Konec při minuté notě nebo klepnutí do prázdné dráhy</string>
+    <string name="settings_calibration">"Kalibrace pro %1$s   %2$s ms"</string>
+    <string name="settings_calibration_description">Kalibrace synchronizace pro %1$s v milisekundách</string>
+    <string name="settings_calibration_hint">Když nota dojede k čáře dřív, než uslyšíš úder, posuň doprava.</string>
+    <!-- The shared input offset the results' suggestion sets (task 3.5), for every output -->
+    <string name="settings_touch_offset">Posun dotyků z výsledků: %1$s ms</string>
+    <string name="settings_touch_reset">Vynulovat posun dotyků</string>
+
+    <!-- The outputs the calibration is kept for -->
+    <string name="output_speaker">reproduktor</string>
+    <string name="output_wired">sluchátka s kabelem</string>
+    <string name="output_usb">USB</string>
+    <string name="output_hdmi">HDMI</string>
+    <string name="output_hearing_aid">naslouchátko</string>
+    <string name="output_bluetooth">Bluetooth</string>
+    <string name="output_bluetooth_named">Bluetooth %1$s</string>
+
+    <!-- Deleting a song -->
+    <string name="delete_kicker">KNIHOVNA</string>
+    <string name="song_panel_title">Upravit „%1$s“</string>
+    <string name="song_panel_description">Přejmenuj skladbu, nebo ji smaž. Smazání odstraní kopii v PulseLane, mapy a rekordy; původní soubor v telefonu ti zůstane.</string>
+    <string name="song_panel_action">Přejmenovat nebo smazat skladbu</string>
+    <string name="rename_title_hint">Název</string>
+    <string name="rename_artist_hint">Interpret (nepovinný)</string>
+    <string name="rename_save">Uložit název</string>
+    <string name="rename_empty">Název nesmí být prázdný.</string>
+    <string name="rename_progress">Ukládám název…</string>
+    <string name="rename_done">Název je uložený.</string>
+    <string name="delete_confirm">Smazat skladbu</string>
+    <string name="delete_progress">Mažu skladbu…</string>
+
+    <!-- Import: the sources -->
+    <string name="import_sources_kicker">TVÁ DALŠÍ SKLADBA</string>
+    <string name="import_sources_title">Přidat hudbu</string>
+    <string name="import_sources_description">Vyber zdroj. Po přípravě můžeš hrát offline.</string>
+    <string name="import_files">Soubory z telefonu</string>
+    <string name="import_files_detail">Vlastní audio · můžeš vybrat víc skladeb</string>
+    <string name="import_youtube">Odkaz na YouTube</string>
+    <string name="import_youtube_detail">Vlož odkaz nebo sdílej přímo do PulseLane</string>
+    <string name="import_spotify">Skladba ze Spotify</string>
+    <string name="import_spotify_detail">Najdi a vyber její verzi na YouTube</string>
+
+    <!-- Import: a pasted link -->
+    <string name="import_link_kicker">YOUTUBE</string>
+    <string name="import_link_title">Z odkazu rovnou do hry</string>
+    <string name="import_link_description">Vlož jeden odkaz, nebo v YouTube zvol Sdílet → PulseLane.</string>
+    <string name="import_link_hint">https://youtu.be/…</string>
+    <string name="import_spotify_kicker">SPOTIFY → YOUTUBE</string>
+    <string name="import_spotify_link_title">Najdi svoji skladbu</string>
+    <string name="import_spotify_link_description">Vlož odkaz na skladbu. Podle názvu a interpreta nabídneme videa na YouTube; verzi vybereš ty.</string>
+    <string name="import_spotify_link_hint">https://open.spotify.com/track/…</string>
+    <string name="import_spotify_link_wrong">Vlož odkaz na jednu skladbu Spotify.</string>
+    <string name="import_paste">Vložit ze schránky</string>
+    <string name="import_paste_empty">Ve schránce není text. Zkopíruj odkaz přes Sdílet → Kopírovat odkaz.</string>
+    <string name="import_find">Najít na YouTube</string>
+    <string name="import_prepare">Připravit</string>
+
+    <!-- Import: the versions of a Spotify song on YouTube -->
+    <string name="import_versions_title">Vyber verzi skladby</string>
+    <string name="import_versions_description">Spotify dodá název a interpreta. Do hry se stáhne až video, které vybereš na YouTube.</string>
+    <string name="import_versions_hint">Interpret a název skladby</string>
+    <string name="import_versions_loading">Načítám název ze Spotify…</string>
+    <string name="import_versions_check">Zkontroluj název a vyhledej verzi.</string>
+    <string name="import_versions_short">Napiš interpreta a název skladby.</string>
+    <string name="import_versions_searching">Hledám dostupná videa na YouTube…</string>
+    <string name="import_versions_none">Žádná dostupná verze. Zkus upravit název.</string>
+    <string name="import_versions_choose">Vyber správnou nahrávku. Náhled, kanál a délka pomohou odlišit remix nebo živák.</string>
+    <string name="import_versions_failed">Vyhledávání se nepodařilo. Zkus to znovu nebo vlož přímo odkaz z YouTube.</string>
+    <string name="import_versions_search">Hledat na YouTube</string>
+    <string name="import_versions_link">Vložit odkaz na YouTube</string>
+    <string name="import_versions_named">Název ze Spotify: %1$s · %2$s</string>
+    <string name="import_versions_unnamed">Název se nepodařilo načíst. Napiš interpreta a skladbu a vyhledej ji.</string>
+    <string name="import_version_length">YouTube · %1$s</string>
+    <string name="import_version_tap">Klepnutím připravit</string>
+
+    <!-- The game field and its top bar -->
+    <string name="field_description">Herní dráhy. Klepni na dlaždici u světelné čáry, pás drž a šipkou táhni.</string>
+    <string name="game_pause">Pozastavit hru</string>
+    <string name="grade_perfect_plus">PERFECT+</string>
+    <string name="grade_perfect">PERFECT</string>
+    <string name="grade_great">GREAT</string>
+    <string name="grade_miss">MISS</string>
+    <string name="grade_stray">MIMO</string>
+    <string name="hint_empty_lane">Prázdná dráha</string>
+    <string name="hint_early">Brzy</string>
+    <string name="hint_late">Pozdě</string>
+    <string name="miss_note">Vynechaná nota</string>
+    <string name="miss_arrow">Směr šipky</string>
+    <string name="miss_swipe">Nedokončený tah</string>
+    <string name="hold_released">Pás puštěný brzy</string>
+    <string name="hold_done">Pás dokončen</string>
+    <string name="stage">Fáze</string>
+    <string name="stage_of">Fáze %1$s z %2$s</string>
+    <string name="game_mono">Přehrávání v mono</string>
+    <string name="countdown_hold">Drž pás</string>
+    <string name="countdown_play">HRAJ</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pauza</string>
+    <string name="pause_interrupted">Pokus přerušen</string>
+    <string name="pause_stage">FÁZE %1$s/%2$s</string>
+    <string name="pause_new_attempt">Spustit nový pokus</string>
+    <string name="pause_resume">Pokračovat</string>
+    <string name="pause_restart">Od začátku</string>
+    <string name="pause_share_diagnostics">Poslat diagnostiku</string>
+    <string name="diagnostics_subject">PulseLane diagnostika</string>
+
+    <!-- Results -->
+    <string name="result_sleeve">Obal %1$s</string>
+    <string name="result_maximum">z %1$s bodů</string>
+    <string name="result_failed">POKUS SKONČIL</string>
+    <string name="result_saving">Ukládám výsledek…</string>
+    <string name="result_progress">"Fáze %1$s z %2$s   ·   %3$s z %4$s"</string>
+    <string name="result_furthest_now">Zatím nejdál, kam ses na téhle mapě dostal</string>
+    <string name="result_map_finished">Tuhle mapu už máš celou dohranou</string>
+    <string name="result_furthest">"Nejdál zatím   %1$s z %2$s"</string>
+    <string name="tally_perfect_plus">Perfect+</string>
+    <string name="tally_perfect">Perfect</string>
+    <string name="tally_great">Great</string>
+    <string name="tally_miss">Miss</string>
+    <string name="result_stats">"%1$.1f %%   ·   Max. kombo %2$d   ·   Mimo %3$d"</string>
+    <string name="result_calibration_set">Nastavit posun dotyků na %1$s ms</string>
+    <string name="result_calibration_done">Posun dotyků je %1$s ms</string>
+    <string name="result_retry">Znovu</string>
+    <string name="result_next">Další skladba</string>
+    <string name="result_new_record">NOVÝ OSOBNÍ REKORD</string>
+    <string name="result_record">"Osobní rekord  %1$s"</string>
+    <string name="result_previous_map">"předchozí mapa  %1$s"</string>
+    <string name="result_record_failed">Rekord se nepodařilo uložit. %1$s</string>
+    <!-- "Do 4. hvězdy chybí 1 240 bodů": the form for one, two to four, or other counts is chosen in the code -->
+    <string name="goal_one">Do %1$s chybí %2$s bod</string>
+    <string name="goal_few">Do %1$s chybí %2$s body</string>
+    <string name="goal_many">Do %1$s chybí %2$s bodů</string>
+    <string name="goal_star">%1$s. hvězdy</string>
+    <string name="goal_bronze">bronzu</string>
+    <string name="goal_silver">stříbra</string>
+    <string name="goal_gold">zlata</string>
+    <string name="goal_platinum">platiny</string>
+    <string name="goal_diamond">diamantu</string>
+    <string name="goal_diamond_perfect">dokonalého diamantu</string>
+    <string name="goal_other">další odměny</string>
+    <string name="medal_none">DOHRÁNO</string>
+    <string name="medal_bronze">BRONZ</string>
+    <string name="medal_silver">STŘÍBRO</string>
+    <string name="medal_gold">ZLATO</string>
+    <string name="medal_platinum">PLATINA</string>
+    <string name="medal_diamond">DIAMANT</string>
+    <string name="medal_diamond_perfect">DOKONALÝ DIAMANT</string>
+
+    <!-- Interruptions: why an attempt stopped, with its code, and a few output figures -->
+    <string name="attempt_panel">%1$s\nKód přerušení: %2$s</string>
+    <string name="attempt_audio_interrupted">Zvuk se přerušil a tento pokus nelze férově dokončit. Spusť nový pokus.</string>
+    <string name="attempt_audio_stopped">Zvuk se přerušil. Spusť nový pokus.</string>
+    <string name="attempt_pause_clock_unavailable">Časování pauzy není dostupné. Spusť nový pokus.</string>
+    <string name="attempt_pause_unconfirmed">Pozastavení zvuku se nepodařilo potvrdit. Spusť nový pokus.</string>
+    <string name="attempt_end_pause_impossible">Konec skladby nelze pozastavit. Spusť nový pokus.</string>
+    <string name="attempt_end_pause_unconfirmed">Pozastavení konce skladby se nepodařilo potvrdit. Spusť nový pokus.</string>
+    <string name="attempt_pause_clock_late">Časování pauzy nelze potvrdit. Spusť nový pokus.</string>
+    <string name="attempt_pause_interrupted">Časování pauzy se přerušilo. Spusť nový pokus.</string>
+    <string name="attempt_inputs_late">Vstupy se příliš zpozdily. Spusť nový pokus.</string>
+    <string name="attempt_input_interrupted">Časování vstupu se přerušilo. Spusť nový pokus.</string>
+    <string name="attempt_input_clock_late">Časování přijatého dotyku nelze potvrdit. Spusť nový pokus.</string>
+    <string name="attempt_input_mismatch">Přijatý dotyk nelze bezpečně přiřadit ke zvuku. Spusť nový pokus.</string>
+    <string name="attempt_input_commit_failed">Časování přijatého dotyku se přerušilo. Spusť nový pokus.</string>
+    <string name="attempt_unsaved">Přerušený pokus nelze uložit. Spusť nový pokus.</string>
+    <string name="figure_buffer">zásobník %1$s snímků</string>
+    <string name="figure_reserve">nejnižší rezerva %1$s</string>
+    <string name="figure_write_gap">nejdelší prodleva zápisu %1$s ms</string>
+    <string name="figure_underruns">underruny %1$s</string>
+
+    <!-- Sound: pauses and failures -->
+    <string name="audio_glitch">Zvuk se zadrhl. Pokus pokračuje po odpočtu.</string>
+    <string name="audio_unplugged">Sluchátka nebo Bluetooth se odpojily. Hra je pozastavená, aby zvuk nehrál z reproduktoru.</string>
+    <string name="audio_focus_lost">Přehrávání přerušil jiný zvuk. Pokračuj, až budeš připravený.</string>
+    <string name="audio_output_changed">Zvuk teď jde do výstupu %1$s. Hra je pozastavená, pokračuj, až budeš připravený.</string>
+    <string name="audio_busy">Zvuk právě používá jiná aplikace. Zkus pokračovat za chvíli.</string>
+    <string name="audio_clock_unavailable">Přesné časování tohoto zvukového výstupu zatím není připravené. Tento pokus nelze spustit.</string>
+    <string name="audio_start_failed">Zvuk se teď nepodařilo spustit. Zkus skladbu znovu.</string>
+    <string name="audio_prepare_failed">Zvuk se nepodařilo připravit.</string>
+
+    <!-- Opening a song for a game -->
+    <string name="game_no_song">Vyber nejprve skladbu.</string>
+    <string name="game_map_missing">Tuto mapu nelze otevřít. Vrať se do knihovny a načti ji znovu.</string>
+    <string name="game_map_empty">Tato mapa neobsahuje noty. Zkus jinou skladbu.</string>
+    <string name="game_audio_length">Délka zvuku neodpovídá uložené mapě. Vrať se do knihovny.</string>
+    <string name="game_open_failed">Skladbu nelze otevřít.</string>
+    <string name="game_previous_playback">Předchozí přehrávání se nepodařilo ukončit.</string>
+    <string name="game_playback_failed">Přehrávání nelze obnovit.</string>
+    <string name="game_restored">Předchozí pokus byl přerušen. Spusť skladbu znovu.</string>
+    <string name="game_error_title">Skladbu nelze spustit</string>
+    <string name="game_error_retry">Zkusit znovu</string>
+    <string name="watch_not_saved">Sledování: výsledek se neukládá.</string>
+    <string name="watch_unplayable">Tuhle mapu nejde zahrát dvěma palci, sledovat ji nelze.</string>
+    <string name="practice_not_saved">Trénink fáze %1$s: výsledek se neukládá.</string>
+    <string name="practice_unavailable">Tuhle fázi nejde trénovat, nemá žádné noty.</string>
+    <string name="result_practice">Trénink fáze %1$s</string>
+    <string name="result_practice_misses">Trénink fáze %1$s · nejvíc chyb</string>
+    <!-- The multiplier and the current combo in the top bar. -->
+    <string name="hud_combo">"×%1$s  ·  kombo %2$s"</string>
+
+    <!-- Notes on a map's spots, from the pause and the results -->
+    <string name="spot_mark">Tohle místo nesedí</string>
+    <string name="spot_marked">Zapsáno. Poslat poznámky k mapám</string>
+    <string name="spot_share_subject">PulseLane poznámky k mapám</string>
+    <string name="spot_share_title">Poslat poznámky k mapám</string>
+
+    <!-- Import: the card's steps, the service's messages and notifications -->
+    <string name="import_step_download">Stahování</string>
+    <string name="import_step_decode">Dekódování</string>
+    <string name="import_step_analysis">Analýza</string>
+    <string name="import_step_maps">Mapy</string>
+    <string name="import_channel">Import hudby</string>
+    <string name="import_notification_title">PulseLane · import hudby</string>
+    <string name="import_cancelling">Ruším předchozí import…</string>
+    <string name="import_next_song">další skladba: %1$s</string>
+    <string name="import_next_downloaded">další skladba stažena</string>
+    <string name="import_preparing_song">Připravuji skladbu…</string>
+    <string name="import_waiting">ve frontě %1$s</string>
+    <string name="import_no_access">K souboru už není přístup. Sdílej jej znovu.</string>
+    <string name="import_failed">Skladbu se nepodařilo importovat.</string>
+    <string name="import_pick_file">Vyber zvukový soubor z telefonu.</string>
+    <string name="import_not_started">Import nelze zahájit.</string>
+    <string name="import_too_many">Vyber nejvýše %1$s skladeb.</string>
+    <string name="import_cancelled_some">Import zrušen · připraveno %1$s</string>
+    <string name="import_cancelled">Import zrušen.</string>
+    <string name="import_partly">Připraveno %1$s / %2$s · %3$s</string>
+    <string name="import_known">Tahle skladba už v knihovně je.</string>
+    <string name="import_known_gone">Skladba z tohoto odkazu mezitím z knihovny zmizela. Sdílej odkaz znovu.</string>
+    <string name="import_ready">Skladba je připravena ke hraní.</string>
+    <string name="import_ready_few">Připraveny %1$s skladby.</string>
+    <string name="import_ready_many">Připraveno %1$s skladeb.</string>
+    <string name="import_known_all">Všechny tyhle skladby už v knihovně jsou.</string>
+    <string name="import_ready_some_known">Nové skladby: %1$s · už v knihovně: %2$s.</string>
+    <string name="import_timed_out">Import vypršel. Sdílej skladbu znovu.</string>
+    <string name="import_stopped">Import byl přerušen. Sdílej skladbu znovu.</string>
+    <string name="import_previous_stopped">Předchozí import byl přerušen. Sdílej odkaz nebo soubor znovu.</string>
+
+    <!-- Import: a failure -->
+    <string name="import_error_kicker">IMPORT HUDBY</string>
+    <string name="import_error_title">Tohle se nepodařilo</string>
+</resources>

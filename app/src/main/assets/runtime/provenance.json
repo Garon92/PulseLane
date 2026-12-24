@@ -1,0 +1,26 @@
+{
+  "library": "io.github.junkfood02.youtubedl-android:library:0.18.1",
+  "librarySource": "https://github.com/yausername/youtubedl-android/tree/0.18.1",
+  "libraryAarSha256": "579b5fb480892b1abc2b218c2089699d52759cc8d7ba256bf876453f0365faef",
+  "python": "3.12",
+  "ytDlpVersion": "2026.12.12",
+  "ytDlpSource": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12/yt-dlp",
+  "ytDlpSha256": "64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf",
+  "ejsVersion": "0.9.0",
+  "launcherSha256": "9ab65f8c33fbfe0b2cc338b70aa94d49f81617ddb2ec46a36560bf6cbfdf55e1",
+  "nativeSha256": {
+    "jni/arm64-v8a/libpython.so": "58ba29cfc5a6d88281c07b2b480fb1d8cce1b78f280b002347f792cfd9cf5901",
+    "jni/arm64-v8a/libpython.zip.so": "7edecb6c9bd3a94456168d44911d8aea9f917bedef90c320a29500d92ac3eb62",
+    "jni/arm64-v8a/libqjs.so": "a0fe160a8cd76eec34132f945664856e96687d701e3b1ff28dff44ea1fad13bc",
+    "jni/armeabi-v7a/libpython.so": "33fb8c0fd0a6c2b0d8178f68c05c4d62e09d30d49455ec65ce3a4edb52fa74d0",
+    "jni/armeabi-v7a/libpython.zip.so": "4d860f1434442c69f128279705806916def2b323d1b43b7fa6ada7dfab0a0571",
+    "jni/armeabi-v7a/libqjs.so": "f0358430cd1377d77bc44378ce7223418648d4ad3986fc750477127bc220d9ab",
+    "jni/x86/libpython.so": "7984cfef7f1213628043d1b4b025ac2f3697e4f72a3c8dc7a15969af04de36a2",
+    "jni/x86/libpython.zip.so": "66ebb37673d4f005f56e4b433907026e23064fc74e0a10aadd3144de20d8bc82",
+    "jni/x86/libqjs.so": "a7ff53d2c939aadf7d6b238e614924c8258be58c67fd974a401ee951e226242e",
+    "jni/x86_64/libpython.so": "894dd7e4f8dcc47dd8e87b5d2696e0e6eb03d125683e8b81475682fb8f619e87",
+    "jni/x86_64/libpython.zip.so": "27caa316e09681ada860fdb6b35c1914e541e266e674141361758ac127fe2f15",
+    "jni/x86_64/libqjs.so": "d295c3d13f5cbd17ac8de1a4e4352ac7099617e3cfa2706977a7c2ac7092b487"
+  },
+  "diagnosticsSha256": "821a250f0b3107ba65a906240a4476f15631339928905563396c27307fac844d"
+}
